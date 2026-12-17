@@ -1,7 +1,19 @@
 # Quality status
 
-Implemented in source: admissions UI, database initialization, administrator login, create lead, stage transition, summary cards, domain unit tests.
+- Initial admissions milestone: dependency installation, unit tests and production build passed in [CI run 50129243458](https://github.com/has5an-hash/T-rkiye-tutor/actions/runs/50129243458).
+- Scheduling milestone: tutor/student directories, UTC bookings, PostgreSQL exclusion constraints, lesson status transitions, unit tests and concurrency integration tests implemented. New CI result pending.
+- No end-to-end browser test, production deployment, dependency security audit or individual-user authorization has yet been verified.
+- Current shared administrator authentication is for local demonstration only. Do not expose it on the public internet.
+- Times are explicit UTC; localized time-zone display and tutor availability rules remain to be implemented.
 
-Not yet verified: dependency installation, build, database integration, browser behavior, deployment and security audit. No lockfile yet. CI is configured to run install, domain tests and build; it is not evidence of passing checks until a run succeeds.
+## Local setup
 
-Local start: copy .env.example to .env.local, configure a strong ADMIN_PASSWORD and a random SESSION_SECRET (32+ characters), run docker compose up -d, npm install, npm test and npm run dev. Use only fictional data. The database initialization script runs on a new volume.
+Copy .env.example to .env.local, set ADMIN_PASSWORD (16+ characters) and SESSION_SECRET (32+ random characters), then run docker compose up -d, npm install, npm test and npm run dev. Use fictional data only.
+
+For an existing local database volume, apply the new migration once (it is safe to rerun):
+
+```sh
+docker compose exec -T db psql -U tutorflow -d tutorflow -v ON_ERROR_STOP=1 < db/002-scheduling.sql
+```
+
+Fresh volumes initialize both SQL files automatically. Never delete an existing volume merely to apply a migration.

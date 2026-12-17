@@ -50,9 +50,9 @@ The data model is language-neutral. Demo records will include Turkish, English, 
 
 The initial implementation is planned as a modular monolith:
 
-- Next.js App Router, React and TypeScript
+- Next.js App Router, React (JavaScript prototype; TypeScript planned)
 - PostgreSQL
-- Prisma ORM and versioned migrations
+- Parameterized PostgreSQL queries and incremental SQL migrations
 - Server-side authorization and validated route handlers
 - Responsive RTL-first interface with an English LTR option
 - Docker Compose for repeatable local development
@@ -71,7 +71,7 @@ See:
 
 ## Local development
 
-The intended one-command local environment will use Docker Compose for PostgreSQL and the application. Setup instructions will be updated after the first CI-verified implementation.
+The current local prototype includes admissions and a scheduling workspace. See [setup and quality status](docs/QUALITY-STATUS.md) for environment configuration, migrations, tests and limitations. The current administrator sign-in is for local use only; do not deploy publicly.
 
 ## Public hiring brief reviewed
 
