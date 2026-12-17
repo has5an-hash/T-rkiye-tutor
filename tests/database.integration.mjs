@@ -22,7 +22,8 @@ test('database rejects simultaneous overlaps, mismatched languages, and permits 
     const chosen=outcomes[0].status==='fulfilled'?studentId:otherStudent;
     const bookingId=outcomes.find(r=>r.status==='fulfilled').value;
     await assert.rejects(insertBooking(pool,{...base,tutorId:otherTutor,studentId:chosen}), {code:'23P01'});
-    await assert.rejects(insertBooking(pool,{...base,studentId:german}), {code:'23503'});
+    // Isolate the foreign-key rule from the overlap rule.
+    await assert.rejects(insertBooking(pool,{...base,tutorId:otherTutor,studentId:german}), {code:'23503'});
     await insertBooking(pool,{...base,studentId:chosen,startsAt:new Date('2030-01-01T11:00Z'),endsAt:new Date('2030-01-01T12:00Z')});
     await pool.query("UPDATE lessons SET status='cancelled' WHERE id=$1",[bookingId]);
     await insertBooking(pool,{...base,studentId:chosen});
