@@ -5,7 +5,7 @@ import {isAdmin,login,logout} from '../lib/auth.mjs';
 import {db} from '../lib/db.mjs';
 import {validateLead,stages} from '../lib/domain.mjs';
 async function requireAdmin(){if(!await isAdmin())redirect('/');}
-export async function signIn(form){if(!await login(form.get('password')))redirect('/?error=login');redirect('/');}
+export async function signIn(form){if(!await login(form.get('email'),form.get('password')))redirect('/?error=login');redirect('/');}
 export async function signOut(){await logout();redirect('/');}
 export async function addLead(form){
  await requireAdmin();

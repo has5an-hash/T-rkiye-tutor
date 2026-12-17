@@ -38,7 +38,7 @@ export default async function Schedule({searchParams}) {
   ]);
   const tutors=tutorResult.rows, students=studentResult.rows, lessons=lessonResult.rows;
   return <main className="shell">
-    <aside><div className="brand"><span>TF</span>TutorFlow</div><p className="muted">LANGUAGE OPERATIONS</p><nav><Link href="/">Admissions</Link><Link href="/schedule" aria-current="page">People &amp; scheduling</Link></nav><small>Independent product prototype</small></aside>
+    <aside><div className="brand"><span>TF</span>TutorFlow</div><p className="muted">LANGUAGE OPERATIONS</p><nav><Link href="/">Admissions</Link><Link href="/schedule" aria-current="page">People &amp; scheduling</Link><Link href="/accounts">Account access</Link></nav><small>Independent product prototype</small></aside>
     <section className="workspace">
       <header><div><p className="eyebrow">OPERATIONS / SCHEDULING</p><h1>People &amp; lessons</h1><p className="muted">Manage teaching profiles and book conflict-free lessons. All times are shown in UTC.</p></div><form action={signOut}><button className="secondary">Sign out</button></form></header>
       {errors[params.error] && <p role="alert" className="panel error">{errors[params.error]}</p>}

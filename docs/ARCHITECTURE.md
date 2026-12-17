@@ -1,13 +1,15 @@
 # Architecture and security decisions
 
-Next.js App Router, React, PostgreSQL via parameterized pg queries, SQL initialization and incremental migrations, server actions. The initial prototype uses JavaScript modules; TypeScript adoption remains planned.
+Next.js App Router, React, parameterized PostgreSQL queries, SQL initialization/incremental migrations and server actions. TypeScript adoption remains planned.
 
-Administrator authentication uses a configured password and HMAC-signed one-hour HttpOnly same-site cookie with authorization at mutation boundaries. This local-prototype scheme has no individual user accounts, throttling or session revocation. Do not expose it publicly until replaced and reviewed. Production cookies require HTTPS.
+## Identity and authorization
+
+Individual accounts use unique normalized email addresses and salted scrypt password hashes. Random 256-bit opaque session tokens are sent in HttpOnly, SameSite=Strict cookies; production requires HTTPS. Only token hashes are persisted. Sessions expire after eight hours; logout deletes the database record, and inactive accounts cannot resolve sessions. The administrator role guards every existing administrative mutation and page. Tutor and student accounts are bound to a single profile by database constraints, and their portal queries filter by the authenticated profile, never a caller-supplied profile ID.
+
+Per-email sign-in attempts are limited in a fixed 15-minute window. This is not a full abuse-prevention system: production requires edge/IP throttling, bounded cleanup of attempts and sessions, password reset and invitation flows, and security testing. The initial administrator is created through a local CLI bootstrap. No default administrator credentials are committed.
 
 ## Scheduling consistency
 
-Tutor and student profiles each carry one language in this milestone. Composite foreign keys enforce that both match the booking language. PostgreSQL GiST exclusion constraints prevent overlap for each participant even under concurrent inserts. Half-open intervals allow adjacent appointments. Cancelled lessons release their slot; completed and no-show records preserve historical booking integrity. The status transition is atomic and only applies to a scheduled lesson.
-
-Timestamps are stored as instants and entered/displayed explicitly in UTC. Local time-zone conversion, availability and recurring sessions remain future work.
+Tutor and student profiles each carry one language in this milestone. Composite foreign keys enforce matching languages. PostgreSQL GiST exclusion constraints prevent overlap for each participant even under concurrent inserts. Half-open intervals allow adjacent appointments. Cancelled lessons release their slot. Status transitions are atomic. Times are stored as instants and entered/displayed explicitly in UTC.
 
 No live payment, conferencing or messaging integration exists yet.

@@ -71,7 +71,7 @@ See:
 
 ## Local development
 
-The current local prototype includes admissions and a scheduling workspace. See [setup and quality status](docs/QUALITY-STATUS.md) for environment configuration, migrations, tests and limitations. The current administrator sign-in is for local use only; do not deploy publicly.
+The current local prototype includes admissions and a scheduling workspace. See [setup and quality status](docs/QUALITY-STATUS.md) for environment configuration, migrations, tests and limitations. Individual account sign-in, revocable database sessions and scoped tutor/student lesson portals are implemented in source. Create the initial administrator with the documented local bootstrap command. Do not deploy publicly until end-to-end testing and security review are complete.
 
 ## Public hiring brief reviewed
 
