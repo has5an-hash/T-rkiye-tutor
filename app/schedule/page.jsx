@@ -16,14 +16,14 @@ const errors = {
 const displayDate = value => new Intl.DateTimeFormat('en-GB', {dateStyle:'medium',timeStyle:'short',timeZone:'UTC'}).format(value);
 
 function LanguageSelect() {
-  return <label>Language<select name="language">{languages.map(language => <option key={language}>{language}</option>)}</select></label>;
+  return <label>Language<select name="language" aria-label="Language">{languages.map(language => <option key={language}>{language}</option>)}</select></label>;
 }
 function PersonForm({kind}) {
   return <form className="person-form" action={createPerson}>
     <input type="hidden" name="kind" value={kind}/>
     <label>Name<input name="name" required maxLength={100}/></label>
     <LanguageSelect/>
-    {kind === 'student' && <label>CEFR level<select name="level">{levels.map(level => <option key={level}>{level}</option>)}</select></label>}
+    {kind === 'student' && <label>CEFR level<select name="level" aria-label="CEFR level">{levels.map(level => <option key={level}>{level}</option>)}</select></label>}
     <button>Add {kind}</button>
   </form>;
 }
@@ -48,11 +48,11 @@ export default async function Schedule({searchParams}) {
       </div>
       <article className="panel"><h2>Book a lesson</h2><p className="muted">Choose matching languages. Conflicting bookings are rejected by the database, including simultaneous requests.</p>
         <form action={bookLesson} className="booking-form">
-          <label>Tutor<select name="tutorId" required defaultValue=""><option value="" disabled>Select tutor</option>{tutors.map(t => <option key={t.id} value={t.id}>{t.name} · {t.language}</option>)}</select></label>
-          <label>Student<select name="studentId" required defaultValue=""><option value="" disabled>Select student</option>{students.map(s => <option key={s.id} value={s.id}>{s.name} · {s.language}</option>)}</select></label>
+          <label>Tutor<select aria-label="Tutor" name="tutorId" required defaultValue=""><option value="" disabled>Select tutor</option>{tutors.map(t => <option key={t.id} value={t.id}>{t.name} · {t.language}</option>)}</select></label>
+          <label>Student<select aria-label="Student" name="studentId" required defaultValue=""><option value="" disabled>Select student</option>{students.map(s => <option key={s.id} value={s.id}>{s.name} · {s.language}</option>)}</select></label>
           <LanguageSelect/>
           <label>Start time (UTC)<input type="datetime-local" name="startsAt" required/></label>
-          <label>Duration<select name="duration" defaultValue="60">{[30,45,60,90,120].map(d => <option key={d} value={d}>{d} minutes</option>)}</select></label>
+          <label>Duration<select aria-label="Duration" name="duration" defaultValue="60">{[30,45,60,90,120].map(d => <option key={d} value={d}>{d} minutes</option>)}</select></label>
           <button disabled={!tutors.length || !students.length}>Book lesson</button>
         </form>
       </article>

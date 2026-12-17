@@ -65,7 +65,7 @@ test('administrator creates lesson, overlap is rejected, and student portal is i
     await book(learnerName,'2032-01-01T10:00');
     await page.getByRole('row').filter({hasText:learnerName}).waitFor();
     await book(otherName,'2032-01-01T10:30');
-    await page.getByRole('alert').getByText(/already has a lesson/).waitFor();
+    await page.getByRole('alert').filter({hasText:/already has a lesson/}).waitFor();
     await book(otherName,'2032-01-01T11:00');
     await page.getByRole('row').filter({hasText:otherName}).waitFor();
     await page.getByRole('link',{name:'Account access'}).click();

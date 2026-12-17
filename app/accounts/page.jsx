@@ -8,7 +8,7 @@ export const dynamic='force-dynamic';
 const errors={validation:'Check the email, password and profile.',duplicate:'An account already exists for that email or profile.'};
 function AccountForm({role,profiles}) {
   return <article className="panel"><h2>Create {role} access</h2><form action={addAccount} className="person-form"><input type="hidden" name="role" value={role}/>
-    <label>Profile<select name="profileId" required defaultValue=""><option value="" disabled>Select profile</option>{profiles.map(p=><option key={p.id} value={p.id}>{p.name} · {p.language}</option>)}</select></label>
+    <label>Profile<select aria-label="Profile" name="profileId" required defaultValue=""><option value="" disabled>Select profile</option>{profiles.map(p=><option key={p.id} value={p.id}>{p.name} · {p.language}</option>)}</select></label>
     <label>Email<input type="email" name="email" required maxLength={254}/></label>
     <label>Initial password<input name="password" type="password" required minLength={12} maxLength={256} autoComplete="new-password"/></label>
     <button disabled={!profiles.length}>Create account</button></form></article>;
