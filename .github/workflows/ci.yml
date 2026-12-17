@@ -37,6 +37,8 @@ jobs:
           psql "$TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -f db/002-scheduling.sql
           psql "$TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -f db/003-identity.sql
           psql "$TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -f db/003-identity.sql
+          psql "$TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -f db/004-learning.sql
+          psql "$TEST_DATABASE_URL" -v ON_ERROR_STOP=1 -f db/004-learning.sql
       - run: npm run test:integration
       - run: npm run build
       - name: Install Chromium

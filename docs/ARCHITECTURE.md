@@ -13,3 +13,7 @@ Per-email sign-in attempts are limited in a fixed 15-minute window. This is not 
 Tutor and student profiles each carry one language in this milestone. Composite foreign keys enforce matching languages. PostgreSQL GiST exclusion constraints prevent overlap for each participant even under concurrent inserts. Half-open intervals allow adjacent appointments. Cancelled lessons release their slot. Status transitions are atomic. Times are stored as instants and entered/displayed explicitly in UTC.
 
 No live payment, conferencing or messaging integration exists yet.
+
+## Learning reports
+
+A report belongs to one lesson. Saving is allowed only for the assigned authenticated tutor after the lesson has ended and only for scheduled/completed states. The lesson row is locked during the report upsert and completion transaction. Student queries explicitly select student-visible fields; internal notes are never selected in the student data-access path. Admin and assigned tutor may view internal teaching notes. There is no grade or payment side effect at this stage.

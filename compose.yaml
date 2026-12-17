@@ -12,5 +12,6 @@ services:
       - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ./db/002-scheduling.sql:/docker-entrypoint-initdb.d/02-scheduling.sql:ro
       - ./db/003-identity.sql:/docker-entrypoint-initdb.d/03-identity.sql:ro
+      - ./db/004-learning.sql:/docker-entrypoint-initdb.d/04-learning.sql:ro
 volumes:
   tutorflow-data:

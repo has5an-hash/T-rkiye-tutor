@@ -21,7 +21,7 @@ export default async function Accounts({searchParams}) {
     db().query('SELECT s.id,s.name,s.language FROM students s WHERE NOT EXISTS (SELECT 1 FROM accounts a WHERE a.student_id=s.id) ORDER BY s.name'),
     db().query('SELECT email,role,active FROM accounts ORDER BY email')
   ]);
-  return <main className="shell"><aside><div className="brand"><span>TF</span>TutorFlow</div><p className="muted">LANGUAGE OPERATIONS</p><nav><Link href="/">Admissions</Link><Link href="/schedule">People &amp; scheduling</Link><Link href="/accounts" aria-current="page">Account access</Link></nav></aside><section className="workspace">
+  return <main className="shell"><aside><div className="brand"><span>TF</span>TutorFlow</div><p className="muted">LANGUAGE OPERATIONS</p><nav><Link href="/">Admissions</Link><Link href="/schedule">People &amp; scheduling</Link><Link href="/accounts" aria-current="page">Account access</Link><Link href="/learning">Learning reports</Link></nav></aside><section className="workspace">
   <header><div><p className="eyebrow">OPERATIONS / ACCESS</p><h1>Account access</h1><p className="muted">Create individual sign-in credentials for existing teaching profiles.</p></div><form action={signOut}><button className="secondary">Sign out</button></form></header>
   {errors[params.error]&&<p role="alert" className="panel error">{errors[params.error]}</p>}
   <div className="people-grid"><AccountForm role="tutor" profiles={t.rows}/><AccountForm role="student" profiles={s.rows}/></div>
