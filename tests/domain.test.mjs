@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {validateLead,canAdvance,summarize} from '../lib/domain.mjs';
+test('normalizes learner name',()=>assert.deepEqual(validateLead({name:'  Sample  ',language:'Turkish',level:'A1'}),{name:'Sample',language:'Turkish',level:'A1'}));
+test('rejects unsupported or missing values',()=>{for(const value of [{name:'',language:'Turkish',level:'A1'},{name:'X',language:'Other',level:'A1'},{name:'X',language:'Turkish',level:'Z9'}])assert.throws(()=>validateLead(value));});
+test('pipeline must advance in sequence',()=>{assert.equal(canAdvance('new','contacted'),true);assert.equal(canAdvance('new','enrolled'),false);assert.equal(canAdvance('enrolled','new'),false);});
+test('counts known pipeline stages',()=>assert.deepEqual(summarize([{status:'new'},{status:'trial'}]),{new:1,contacted:0,trial:1,enrolled:0}));

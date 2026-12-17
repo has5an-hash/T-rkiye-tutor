@@ -1,0 +1,5 @@
+# Architecture and security decisions
+
+Initial slice: Next.js App Router, React, PostgreSQL via parameterized pg queries, a SQL initialization script and server actions. The initial slice uses JavaScript modules instead of the planned TypeScript/Prisma stack to minimize setup; migration to typed modules and versioned migrations remains planned.
+
+Administrator authentication uses a configured password, HMAC-signed one-hour HttpOnly same-site cookie, and authorization at mutation boundaries. This is local-prototype authentication only: shared password, no rate limiting, no individual accounts, no session revocation. Do not expose this build publicly before replacing this scheme and completing an access-control/security review. Production cookies require HTTPS. No payment or messaging integration is implemented.
