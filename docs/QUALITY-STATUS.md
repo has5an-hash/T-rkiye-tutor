@@ -3,7 +3,7 @@
 - Initial admissions milestone: dependency installation, unit tests and production build passed in [CI run 50129243458](https://github.com/has5an-hash/T-rkiye-tutor/actions/runs/50129243458).
 - Scheduling milestone: tutor/student directories, UTC bookings, PostgreSQL exclusion constraints, lesson status transitions, concurrency tests. See current Actions runs for verification.
 - Identity milestone: individual accounts, salted password hashes, revocable opaque sessions, per-email sign-in throttling, role-scoped lesson portals, database and unit tests implemented in source; CI verification pending.
-- No end-to-end browser test, production deployment, complete dependency security audit or production security review yet.
+- Chromium end-to-end test added for login, administrator scheduling, overlap rejection, account creation, student data isolation and logout; execution pending. Production deployment, complete dependency security audit and production security review remain unverified.
 - Do not expose this development build publicly. Time-zone display, availability, course notes, packages and finance remain unfinished.
 
 ## Local setup
